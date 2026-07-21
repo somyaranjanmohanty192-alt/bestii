@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>🎂 Besti · Birthday Wish</title>
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fdeff2 0%, #f8e8ee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ===== LOADING OVERLAY ===== */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 247, 250, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loadingOverlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-card {
+            max-width: 420px;
+            width: 90%;
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 40px 32px 36px;
+            box-shadow: 0 30px 60px rgba(190, 120, 140, 0.3), inset 0 1px 4px rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 220, 230, 0.6);
+            text-align: center;
+            animation: floatIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatIn {
+            0% {
+                transform: scale(0.8) translateY(20px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .loading-card .big-icon {
+            font-size: 4rem;
+            color: #d46a8a;
+            margin-bottom: 12px;
+            display: block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .loading-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #442230;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #b34a6a, #d46a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading-card p {
+            color: #6d4557;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+
+        .name-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .name-input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 60px;
+            border: 2px solid #fbc4d0;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            font-size: 1.1rem;
+            color: #3a1f2a;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .name-input-group input:focus {
+            border-color: #d46a8a;
+            box-shadow: 0 0 0 4px rgba(212, 106, 138, 0.15);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .name-input-group input::placeholder {
+            color: #b58192;
+            font-weight: 400;
+        }
+
+        .name-input-group button {
+            width: 100%;
+            padding: 16px;
+            border-radius: 60px;
+            border: none;
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(180, 80, 110, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .name-input-group button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(180, 80, 110, 0.4);
+        }
+
+        .name-input-group button:active {
+            transform: scale(0.96);
+        }
+
+        /* ===== MAIN APP ===== */
+        .besti-app {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 247, 250, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 56px 56px 40px 40px;
+            box-shadow: 0 30px 50px rgba(190, 120, 140, 0.3),
+                0 8px 20px rgba(255, 200, 210, 0.3),
+                inset 0 1px 4px rgba(255, 255, 255, 0.9);
+            padding: 28px 24px 32px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 220, 230, 0.6);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .besti-app.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ==== floating birthday confetti ==== */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.7;
+            border-radius: 2px;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(calc(100vh)) rotate(720deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* ===== header ===== */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #fbc4d0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #b34a6a, #d46a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .app-header h1 i {
+            font-size: 2rem;
+            -webkit-text-fill-color: initial;
+            color: #e27b9a;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            color: #a56b7c;
+            font-size: 1.3rem;
+        }
+
+        .header-actions i {
+            transition: 0.2s;
+            cursor: default;
+            filter: drop-shadow(0 2px 4px rgba(180, 80, 110, 0.1));
+        }
+
+        /* ===== BIRTHDAY BANNER ===== */
+        .birthday-banner {
+            background: linear-gradient(135deg, #fce4ec, #f8d7e0);
+            border-radius: 60px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 2px solid #ffb6c9;
+            box-shadow: 0 8px 0 #d47a94, 0 10px 20px rgba(200, 100, 130, 0.2);
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .birthday-banner i {
+            font-size: 2.8rem;
+            color: #c95b7a;
+            filter: drop-shadow(0 4px 6px rgba(180, 60, 90, 0.3));
+        }
+
+        .birthday-text {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .birthday-text h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #4a1f2e;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .birthday-text h2 span {
+            background: #ffd9e4;
+            padding: 0 16px;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #802d47;
+        }
+
+        .birthday-text .besti-name-display {
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            color: white;
+            padding: 2px 18px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(180, 80, 110, 0.25);
+        }
+
+        .birthday-text p {
+            font-size: 0.95rem;
+            color: #572f3e;
+            font-weight: 500;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        /* ===== profile card ===== */
+        .profile-card {
+            background: rgba(255, 240, 245, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 48px 48px 32px 32px;
+            padding: 20px 20px 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 14px rgba(200, 140, 160, 0.15), inset 0 1px 0 #fff9fb;
+            border: 1px solid #ffeef2;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #fcc9d7, #fbb1c6);
+            border-radius: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.4rem;
+            color: #772f4a;
+            box-shadow: 0 8px 12px rgba(190, 90, 120, 0.2);
+            border: 3px solid white;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #442230;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .profile-info h2 .name-display {
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-info h2 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            background: #ecc2cf;
+            color: #582e3f;
+            padding: 0 14px;
+            border-radius: 40px;
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(2px);
+        }
+
+        .profile-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            margin-top: 6px;
+        }
+
+        .profile-badge span {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            padding: 2px 16px 2px 12px;
+            border-radius: 60px;
+            color: #5d3847;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #ffdae5;
+        }
+
+        .profile-badge i {
+            color: #bf6a84;
+            font-size: 0.8rem;
+        }
+
+        /* ===== mood section ===== */
+        .mood-section {
+            background: rgba(252, 232, 240, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #ffe2ec;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .mood-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: #5d3b47;
+        }
+
+        .mood-label i {
+            font-size: 1.6rem;
+            color: #d66384;
+        }
+
+        .mood-picker {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 6px 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .mood-picker i {
+            font-size: 1.7rem;
+            transition: 0.2s;
+            cursor: pointer;
+            color: #b58192;
+            padding: 2px;
+            border-radius: 40px;
+        }
+
+        .mood-picker i:hover {
+            transform: scale(1.2);
+            color: #b34a6a;
+        }
+
+        .mood-picker i.active-mood {
+            color: #d45178;
+            background: rgba(255, 215, 225, 0.6);
+            box-shadow: 0 0 0 2px #ffb3c9;
+        }
+
+        /* ===== message popup ===== */
+        .message-popup {
+            background: rgba(255, 240, 245, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 20px 22px;
+            margin: 12px 0 16px 0;
+            border: 2px solid #ffb6c9;
+            box-shadow: 0 12px 28px rgba(180, 80, 110, 0.2);
+            display: none;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 3;
+            transition: all 0.3s ease;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .message-popup.show {
+            display: flex;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .message-popup i {
+            font-size: 2.4rem;
+            color: #d46a8a;
+            flex-shrink: 0;
+        }
+
+        .message-popup .msg-content {
+            flex: 1;
+        }
+
+        .message-popup .msg-content h4 {
+            font-size: 1rem;
+            color: #3a1f2a;
+            font-weight: 600;
+        }
+
+        .message-popup .msg-content p {
+            font-size: 0.95rem;
+            color: #572f3e;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .message-popup .close-msg {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: #b06a7c;
+            cursor: pointer;
+            padding: 0 4px;
+            transition: 0.2s;
+        }
+
+        .message-popup .close-msg:hover {
+            transform: scale(1.2);
+            color: #802d47;
+        }
+
+        /* ===== gallery ===== */
+        .section-title {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin: 24px 0 12px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #3e2630;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title h3 i {
+            color: #d46a8a;
+            font-size: 1.2rem;
+        }
+
+        .section-title a {
+            font-size: 0.9rem;
+            color: #9f6a7c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #dbaabc;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1/1;
+            background: #ffeef2;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(180, 120, 140, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: 0.2s;
+            font-size: 2.2rem;
+            color: #9e637b;
+            background: linear-gradient(145deg, #fff3f7, #fce4eb);
+            position: relative;
+            padding: 6px;
+        }
+
+        .gallery-item i {
+            font-size: 2.4rem;
+            color: #b75879;
+            filter: drop-shadow(0 3px 4px rgba(180, 70, 100, 0.1));
+        }
+
+        .gallery-item span {
+            font-size: 0.6rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-top: 6px;
+            color: #4d2f3a;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(2px);
+        }
+
+        .gallery-item:nth-child(2) {
+            background: linear-gradient(145deg, #fee9f0, #fcd8e3);
+        }
+        .gallery-item:nth-child(3) {
+            background: linear-gradient(145deg, #fce4ed, #fad4e1);
+        }
+        .gallery-item:nth-child(4) {
+            background: linear-gradient(145deg, #ffecf2, #fcdbe7);
+        }
+        .gallery-item:nth-child(5) {
+            background: linear-gradient(145deg, #fdeaf0, #fad6e3);
+        }
+        .gallery-item:nth-child(6) {
+            background: linear-gradient(145deg, #fce8f0, #f9d2e0);
+        }
+
+        /* ===== action row ===== */
+        .action-row {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 2px dashed #f7cedb;
+            position: relative;
+            z-index: 2;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+            border: none;
+            color: #6d4557;
+            font-size: 0.8rem;
+            font-weight: 500;
+            gap: 4px;
+            transition: 0.2s;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 60px;
+            background: rgba(255, 235, 242, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .action-btn i {
+            font-size: 1.8rem;
+            color: #b75879;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover i {
+            transform: translateY(-4px) scale(1.05);
+            color: #9f4465;
+        }
+
+        .action-btn span {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ===== bottom nav ===== */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 28px;
+            background: rgba(255, 242, 247, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 12px 6px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 225, 0.5);
+            box-shadow: 0 4px 12px rgba(160, 100, 120, 0.08);
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #845b6b;
+            font-size: 0.7rem;
+            font-weight: 500;
+            gap: 2px;
+            transition: 0.2s;
+            padding: 4px 12px;
+            border-radius: 40px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+            color: #af7088;
+            transition: 0.2s;
+        }
+
+        .nav-item.active i {
+            color: #b34a6a;
+            text-shadow: 0 0 12px #fbc4d0;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 225, 235, 0.5);
+        }
+
+        .nav-item i:hover {
+            transform: scale(1.1);
+        }
+
+        .fa-solid,
+        .fa-regular {
+            pointer-events: none;
+        }
+
+        /* ===== responsive ===== */
+        @media (max-width: 420px) {
+            .besti-app {
+                padding: 20px 14px 24px;
+                border-radius: 40px;
+            }
+            .profile-card {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+                gap: 10px;
+            }
+            .profile-info h2 {
+                justify-content: center;
+            }
+            .mood-section {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .mood-picker {
+                justify-content: center;
+            }
+            .gallery-grid {
+                gap: 8px;
+            }
+            .action-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .birthday-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 16px;
+            }
+            .message-popup {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+            .loading-card {
+                padding: 30px 20px 28px;
+            }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.7rem;
+            color: #aa7f8b;
+            letter-spacing: 0.3px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-note i {
+            color: #d66a88;
+        }
+
+        /* ===== CAMERA MODAL ===== */
+        .camera-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .camera-modal.active {
+            display: flex;
+        }
+
+        .camera-modal video {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 24px;
+            background: #000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .camera-modal .cam-controls {
+            display: flex;
+            gap: 20px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .camera-modal .cam-btn {
+            padding: 14px 32px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cam-btn.capture {
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            color: white;
+            box-shadow: 0 8px 20px rgba(180, 80, 110, 0.4);
+        }
+
+        .cam-btn.capture:hover {
+            transform: scale(1.05);
+        }
+
+        .cam-btn.close-cam {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(8px);
+        }
+
+        .cam-btn.close-cam:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .cam-preview {
+            display: none;
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .cam-preview.active {
+            display: block;
+        }
+
+        .camera-modal .cam-status {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* ===== NEW WISH MODAL ===== */
+        .wish-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .wish-modal.active {
+            display: flex;
+        }
+
+        .wish-card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 247, 250, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 32px 28px 28px;
+            box-shadow: 0 30px 60px rgba(190, 120, 140, 0.4);
+            border: 1px solid rgba(255, 220, 230, 0.6);
+            animation: floatIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .wish-card .wish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .wish-card .wish-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #442230;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wish-card .wish-header h2 i {
+            color: #d46a8a;
+        }
+
+        .wish-card .wish-header .close-wish {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #b06a7c;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 8px;
+            border-radius: 40px;
+        }
+
+        .wish-card .wish-header .close-wish:hover {
+            background: rgba(180, 80, 110, 0.1);
+            transform: scale(1.1);
+        }
+
+        .wish-card label {
+            display: block;
+            font-weight: 600;
+            color: #4a2a38;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .wish-card input,
+        .wish-card textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 24px;
+            border: 2px solid #fbc4d0;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            color: #3a1f2a;
+            outline: none;
+            transition: 0.3s;
+            margin-bottom: 16px;
+            font-family: inherit;
+        }
+
+        .wish-card input:focus,
+        .wish-card textarea:focus {
+            border-color: #d46a8a;
+            box-shadow: 0 0 0 4px rgba(212, 106, 138, 0.15);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .wish-card textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .wish-card .wish-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .wish-card .wish-actions button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .wish-card .wish-actions .save-wish {
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            color: white;
+            box-shadow: 0 6px 16px rgba(180, 80, 110, 0.3);
+        }
+
+        .wish-card .wish-actions .save-wish:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(180, 80, 110, 0.4);
+        }
+
+        .wish-card .wish-actions .cancel-wish {
+            background: rgba(180, 80, 110, 0.1);
+            color: #6d4557;
+        }
+
+        .wish-card .wish-actions .cancel-wish:hover {
+            background: rgba(180, 80, 110, 0.2);
+        }
+
+        .wish-card .saved-wishes {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px dashed #f7cedb;
+        }
+
+        .wish-card .saved-wishes h4 {
+            font-size: 0.95rem;
+            color: #4a2a38;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wish-card .saved-wishes h4 i {
+            color: #d46a8a;
+        }
+
+        .wish-item {
+            background: rgba(255, 240, 245, 0.5);
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            border: 1px solid #ffe2ec;
+        }
+
+        .wish-item .wish-title {
+            font-weight: 600;
+            color: #3a1f2a;
+            font-size: 0.95rem;
+        }
+
+        .wish-item .wish-desc {
+            font-size: 0.85rem;
+            color: #6d4557;
+            margin-top: 2px;
+        }
+
+        .wish-item .wish-date {
+            font-size: 0.7rem;
+            color: #b06a7c;
+            margin-top: 4px;
+        }
+
+        .wish-item .delete-wish {
+            background: none;
+            border: none;
+            color: #d46a8a;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            transition: 0.2s;
+            float: right;
+        }
+
+        .wish-item .delete-wish:hover {
+            background: rgba(212, 106, 138, 0.15);
+        }
+
+        .no-wishes {
+            color: #b06a7c;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 12px 0;
+            opacity: 0.7;
+        }
+
+        /* ===== GAME MODAL ===== */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-modal.active {
+            display: flex;
+        }
+
+        .game-card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 247, 250, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 28px 24px 24px;
+            box-shadow: 0 30px 60px rgba(190, 120, 140, 0.4);
+            border: 1px solid rgba(255, 220, 230, 0.6);
+            animation: floatIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .game-card .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .game-card .game-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #442230;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-card .game-header h2 i {
+            color: #d46a8a;
+        }
+
+        .game-card .game-header .close-game {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #b06a7c;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 8px;
+            border-radius: 40px;
+        }
+
+        .game-card .game-header .close-game:hover {
+            background: rgba(180, 80, 110, 0.1);
+            transform: scale(1.1);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            background: rgba(255, 240, 245, 0.5);
+            border-radius: 40px;
+            margin-bottom: 16px;
+            font-weight: 500;
+            color: #5d3b47;
+            font-size: 0.9rem;
+        }
+
+        .game-stats span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .game-stats i {
+            color: #d46a8a;
+        }
+
+        .bubble-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .bubble {
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 12px rgba(180, 80, 110, 0.15);
+            background: linear-gradient(145deg, #ffd9e4, #fcc9d7);
+            color: #b34a6a;
+            position: relative;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bubble:active {
+            transform: scale(0.85);
+        }
+
+        .bubble.popped {
+            background: linear-gradient(145deg, #fce4eb, #f8d7e0);
+            border-color: #ffb6c9;
+            cursor: default;
+            animation: popAnim 0.4s ease;
+        }
+
+        .bubble.popped i {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .bubble i {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease;
+            font-size: 1.6rem;
+        }
+
+        .bubble .bubble-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .bubble.popped .bubble-emoji {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        @keyframes popAnim {
+            0% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(0.8);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .bubble-message {
+            margin-top: 12px;
+            padding: 16px;
+            background: rgba(255, 240, 245, 0.6);
+            border-radius: 24px;
+            border: 2px solid #ffb6c9;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #4a2a38;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .bubble-message i {
+            margin-right: 10px;
+            color: #d46a8a;
+        }
+
+        .game-btn {
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: none;
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 16px rgba(180, 80, 110, 0.3);
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(180, 80, 110, 0.4);
+        }
+
+        .game-btn:active {
+            transform: scale(0.96);
+        }
+
+        .game-btn.secondary {
+            background: rgba(180, 80, 110, 0.15);
+            color: #6d4557;
+            box-shadow: none;
+            margin-left: 8px;
+        }
+
+        .game-btn.secondary:hover {
+            background: rgba(180, 80, 110, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .game-complete {
+            font-size: 1.2rem;
+            color: #d46a8a;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 420px) {
+            .bubble-grid {
+                gap: 8px;
+            }
+            .bubble {
+                font-size: 1.4rem;
+            }
+            .bubble i {
+                font-size: 1.2rem;
+            }
+            .game-card {
+                padding: 20px 16px;
+            }
+        }
+
+        /* ===== CAKE CUTTING MODAL ===== */
+        .cake-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cake-modal.active {
+            display: flex;
+        }
+
+        .cake-card {
+            max-width: 460px;
+            width: 100%;
+            background: rgba(255, 247, 250, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 32px 24px 28px;
+            box-shadow: 0 30px 60px rgba(190, 120, 140, 0.5);
+            border: 2px solid rgba(255, 220, 230, 0.6);
+            animation: floatIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cake-card .cake-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .cake-card .cake-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #442230;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cake-card .cake-header h2 i {
+            color: #d46a8a;
+        }
+
+        .cake-card .cake-header .close-cake {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #b06a7c;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 8px;
+            border-radius: 40px;
+        }
+
+        .cake-card .cake-header .close-cake:hover {
+            background: rgba(180, 80, 110, 0.1);
+            transform: scale(1.1);
+        }
+
+        .cake-display {
+            position: relative;
+            margin: 12px auto 16px;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cake-display:active {
+            transform: scale(0.95);
+        }
+
+        .cake-emoji {
+            font-size: 12rem;
+            line-height: 1;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            filter: drop-shadow(0 8px 24px rgba(180, 80, 110, 0.3));
+        }
+
+        .cake-emoji.cut {
+            animation: cakeCut 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cakeCut {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            30% {
+                transform: scale(1.2) rotate(-8deg);
+            }
+            60% {
+                transform: scale(0.9) rotate(5deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .cake-sparkle {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.8s ease;
+        }
+
+        .cake-sparkle.show {
+            opacity: 1;
+            transform: translateY(-40px) scale(1.5);
+        }
+
+        .cake-status {
+            padding: 14px 20px;
+            background: rgba(255, 240, 245, 0.6);
+            border-radius: 24px;
+            border: 2px solid #ffb6c9;
+            margin: 12px 0 16px;
+            font-size: 1rem;
+            color: #4a2a38;
+            font-weight: 500;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cake-status i {
+            color: #d46a8a;
+            font-size: 1.2rem;
+        }
+
+        .cake-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cake-actions button {
+            padding: 12px 28px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cake-actions .cut-cake-btn {
+            background: linear-gradient(135deg, #d46a8a, #b34a6a);
+            color: white;
+            box-shadow: 0 6px 16px rgba(180, 80, 110, 0.3);
+        }
+
+        .cake-actions .cut-cake-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(180, 80, 110, 0.4);
+        }
+
+        .cake-actions .cut-cake-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cake-actions .reset-cake-btn {
+            background: rgba(180, 80, 110, 0.15);
+            color: #6d4557;
+        }
+
+        .cake-actions .reset-cake-btn:hover {
+            background: rgba(180, 80, 110, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .cake-message {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #b06a7c;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 420px) {
+            .cake-display {
+                width: 160px;
+                height: 160px;
+            }
+            .cake-emoji {
+                font-size: 8rem;
+            }
+            .cake-card {
+                padding: 24px 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div id="loadingOverlay">
+        <div class="loading-card">
+            <i class="fas fa-heart big-icon"></i>
+            <h2>🌸 Besti</h2>
+            <p>Enter your bestie's name to start the birthday magic ✨</p>
+            <div class="name-input-group">
+                <input type="text" id="bestiNameInput" placeholder="e.g. Luna, Mia, Sarah..." maxlength="30" autofocus />
+                <button id="startBtn">
+                    <i class="fas fa-gift"></i> Let's celebrate!
+                </button>
+            </div>
+            <p style="margin-top: 16px; font-size: 0.8rem; opacity: 0.6;">
+                <i class="fas fa-heart" style="color: #d46a8a;"></i> made with love
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== CAMERA MODAL ===== -->
+    <div class="camera-modal" id="cameraModal">
+        <video id="video" autoplay playsinline></video>
+        <img id="capturedImage" class="cam-preview" alt="Captured" />
+        <div class="cam-controls">
+            <button class="cam-btn capture" id="captureBtn"><i class="fas fa-camera"></i> Snap!</button>
+            <button class="cam-btn close-cam" id="closeCamBtn"><i class="fas fa-times"></i> Close</button>
+        </div>
+        <div class="cam-status" id="camStatus">📸 Tap "Snap!" to take a birthday photo</div>
+    </div>
+
+    <!-- ===== WISH MODAL ===== -->
+    <div class="wish-modal" id="wishModal">
+        <div class="wish-card">
+            <div class="wish-header">
+                <h2><i class="fas fa-star"></i> Birthday Wish & Dream</h2>
+                <button class="close-wish" id="closeWishBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <label for="wishTitle">✨ Wish / Dream Title</label>
+            <input type="text" id="wishTitle" placeholder="e.g. Travel the world, Learn guitar..." maxlength="50" />
+
+            <label for="wishDescription">💭 Description</label>
+            <textarea id="wishDescription" placeholder="Write your birthday wish or dream in detail..."></textarea>
+
+            <div class="wish-actions">
+                <button class="save-wish" id="saveWishBtn"><i class="fas fa-save"></i> Save Wish</button>
+                <button class="cancel-wish" id="cancelWishBtn">Cancel</button>
+            </div>
+
+            <div class="saved-wishes" id="savedWishesContainer">
+                <h4><i class="fas fa-list"></i> Saved Wishes & Dreams</h4>
+                <div id="wishesList">
+                    <div class="no-wishes">No wishes yet. Write your first one! 🌟</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== GAME MODAL ===== -->
+    <div class="game-modal" id="gameModal">
+        <div class="game-card">
+            <div class="game-header">
+                <h2><i class="fas fa-gamepad"></i> Bubble Pop</h2>
+                <button class="close-game" id="closeGameBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="game-stats">
+                <span><i class="fas fa-heart"></i> <span id="gameScore">0</span></span>
+                <span><i class="fas fa-star"></i> <span id="gameTotal">16</span></span>
+            </div>
+
+            <div class="bubble-grid" id="bubbleGrid">
+                <!-- Bubbles will be generated by JavaScript -->
+            </div>
+
+            <div class="bubble-message" id="bubbleMessage">
+                <i class="fas fa-heart"></i> Pop the bubbles to reveal birthday wishes! 🎈
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button class="game-btn" id="resetGameBtn"><i class="fas fa-redo"></i> Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CAKE CUTTING MODAL ===== -->
+    <div class="cake-modal" id="cakeModal">
+        <div class="cake-card">
+            <div class="cake-header">
+                <h2><i class="fas fa-birthday-cake"></i> Birthday Cake</h2>
+                <button class="close-cake" id="closeCakeBtn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="cake-display" id="cakeDisplay">
+                <span class="cake-emoji" id="cakeEmoji">🎂</span>
+                <span class="cake-sparkle" id="cakeSparkle">✨</span>
+            </div>
+
+            <div class="cake-status" id="cakeStatus">
+                <i class="fas fa-heart"></i> Tap the cake or press "Cut Cake" to cut! 🎉
+            </div>
+
+            <div class="cake-actions">
+                <button class="cut-cake-btn" id="cutCakeBtn"><i class="fas fa-cut"></i> Cut Cake</button>
+                <button class="reset-cake-btn" id="resetCakeBtn"><i class="fas fa-redo"></i> New Cake</button>
+            </div>
+
+            <div class="cake-message" id="cakeMessage"></div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div class="besti-app" id="mainApp">
+        <!-- confetti background -->
+        <div class="confetti-container" id="confettiBox"></div>
+
+        <!-- header -->
+        <header class="app-header">
+            <h1><i class="fas fa-heart" style="background: none; -webkit-text-fill-color: initial; color: #e46888;"></i> Besti</h1>
+            <div class="header-actions">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-sliders-h"></i>
+            </div>
+        </header>
+
+        <!-- 🎂 BIRTHDAY BANNER -->
+        <div class="birthday-banner">
+            <i class="fas fa-birthday-cake"></i>
+            <div class="birthday-text">
+                <h2>
+                    Happy Birthday <span>🎉</span>
+                </h2>
+                <p>to my dearest <span class="besti-name-display" id="bannerName">Besti</span> · you are magic ✨</p>
+            </div>
+            <i class="fas fa-gift" style="font-size: 2.2rem; color: #d46a8a;"></i>
+        </div>
+
+        <!-- profile card -->
+        <section class="profile-card">
+            <div class="avatar">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="profile-info">
+                <h2>
+                    <span class="name-display" id="profileName">Luna</span>
+                    <small>🎂 birthday girl</small>
+                </h2>
+                <div class="profile-badge">
+                    <span><i class="fas fa-map-pin"></i> NYC</span>
+                    <span><i class="fas fa-music"></i> vibes</span>
+                    <span><i class="fas fa-coffee"></i> iced</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MOOD + MESSAGE POPUP ===== -->
+        <div class="mood-section">
+            <div class="mood-label">
+                <i class="fas fa-smile-wink"></i>
+                <span>birthday mood</span>
+            </div>
+            <div class="mood-picker" id="moodPicker">
+                <i class="fas fa-face-sad-tear" data-mood="sad"></i>
+                <i class="fas fa-face-meh" data-mood="meh"></i>
+                <i class="fas fa-face-smile" data-mood="happy"></i>
+                <i class="fas fa-face-laugh-squint" data-mood="love"></i>
+                <i class="fas fa-face-grin-hearts" data-mood="obsessed"></i>
+            </div>
+        </div>
+
+        <!-- dynamic message popup -->
+        <div class="message-popup" id="birthdayMessage">
+            <i class="fas fa-heart" id="msgIcon"></i>
+            <div class="msg-content">
+                <h4 id="msgTitle">✨ besti says</h4>
+                <p id="msgText">tap a mood to see a birthday wish!</p>
+            </div>
+            <button class="close-msg" id="closeMsgBtn"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- memories gallery -->
+        <div class="section-title">
+            <h3><i class="fas fa-images"></i> our memories</h3>
+            <a href="#"><i class="fas fa-arrow-right"></i> see all</a>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item"><i class="fas fa-utensils"></i><span>brunch</span></div>
+            <div class="gallery-item"><i class="fas fa-tree"></i><span>park</span></div>
+            <div class="gallery-item"><i class="fas fa-mug-saucer"></i><span>coffee</span></div>
+            <div class="gallery-item"><i class="fas fa-film"></i><span>movie</span></div>
+            <div class="gallery-item"><i class="fas fa-palette"></i><span>art</span></div>
+            <div class="gallery-item"><i class="fas fa-music"></i><span>playlist</span></div>
+        </div>
+
+        <!-- action row -->
+        <div class="action-row">
+            <button class="action-btn" id="loveBtn"><i class="fas fa-heart"></i><span>love</span></button>
+            <button class="action-btn" id="snapBtn"><i class="fas fa-camera"></i><span>snap</span></button>
+            <button class="action-btn" onclick="alert('🎵 birthday playlist for you and your besti')"><i class="fas fa-headphones"></i><span>vibes</span></button>
+        </div>
+
+        <!-- bottom navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active"><i class="fas fa-home"></i><span>home</span></div>
+            <div class="nav-item" id="discoverNavBtn"><i class="fas fa-compass"></i><span>discover</span></div>
+            <div class="nav-item" id="newNavBtn"><i class="fas fa-plus-circle"></i><span>new</span></div>
+            <div class="nav-item"><i class="fas fa-bell"></i><span>alerts</span></div>
+            <div class="nav-item"><i class="fas fa-user"></i><span>profile</span></div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-heart"></i> made with love · besti forever · <i class="fas fa-birthday-cake" style="color: #d66a88;"></i>
+        </div>
+    </div>
+
+    <script>
+        // ===== LOADING SCREEN LOGIC =====
+        (function() {
+            const overlay = document.getElementById('loadingOverlay');
+            const mainApp = document.getElementById('mainApp');
+            const nameInput = document.getElementById('bestiNameInput');
+            const startBtn = document.getElementById('startBtn');
+
+            const bannerName = document.getElementById('bannerName');
+            const profileName = document.getElementById('profileName');
+
+            function startApp(name) {
+                if (!name || name.trim() === '') {
+                    nameInput.style.borderColor = '#e46888';
+                    nameInput.placeholder = 'Please enter a name! 🌸';
+                    nameInput.style.animation = 'shake 0.4s ease';
+                    setTimeout(() => {
+                        nameInput.style.animation = '';
+                        nameInput.style.borderColor = '#fbc4d0';
+                        nameInput.placeholder = 'e.g. Luna, Mia, Sarah...';
+                    }, 500);
+                    return;
+                }
+
+                const finalName = name.trim();
+                bannerName.textContent = finalName;
+                profileName.textContent = finalName;
+
+                overlay.classList.add('hidden');
+                mainApp.classList.add('visible');
+
+                setTimeout(() => {
+                    createConfettiBurst();
+                }, 400);
+            }
+
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startApp(this.value);
+                }
+            });
+
+            startBtn.addEventListener('click', function() {
+                startApp(nameInput.value);
+            });
+
+            setTimeout(() => {
+                nameInput.focus();
+            }, 300);
+
+            const style = document.createElement('style');
+            style.textContent = `
+                        @keyframes shake {
+                            0%, 100% { transform: translateX(0); }
+                            20% { transform: translateX(-8px); }
+                            40% { transform: translateX(8px); }
+                            60% { transform: translateX(-4px); }
+                            80% { transform: translateX(4px); }
+                        }
+                    `;
+            document.head.appendChild(style);
+        })();
+
+        // ===== CONFETTI =====
+        (function createConfetti() {
+            const container = document.getElementById('confettiBox');
+            const colors = ['#f94144', '#f3722c', '#f8961e', '#f9c74f', '#90be6d', '#43aa8b', '#577590', '#d46a8a', '#e27b9a',
+                '#ffb3c9'
+            ];
+            for (let i = 0; i < 50; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.left = Math.random() * 100 + '%';
+                el.style.width = (Math.random() * 8 + 4) + 'px';
+                el.style.height = (Math.random() * 8 + 4) + 'px';
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                el.style.transform = `rotate(${Math.random() * 360}deg)`;
+                container.appendChild(el);
+            }
+        })();
+
+        function createConfettiBurst() {
+            const container = document.getElementById('confettiBox');
+            const colors = ['#f94144', '#f3722c', '#f8961e', '#f9c74f', '#90be6d', '#43aa8b', '#d46a8a', '#ffb3c9', '#e27b9a'];
+            for (let i = 0; i < 30; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                el.style.left = Math.random() * 100 + '%';
+                el.style.width = (Math.random() * 8 + 4) + 'px';
+                el.style.height = (Math.random() * 8 + 4) + 'px';
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                el.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // ===== MOOD PICKER + BIRTHDAY MESSAGES =====
+        (function() {
+            const moodIcons = document.querySelectorAll('#moodPicker i');
+            const popup = document.getElementById('birthdayMessage');
+            const msgIcon = document.getElementById('msgIcon');
+            const msgTitle = document.getElementById('msgTitle');
+            const msgText = document.getElementById('msgText');
+            const closeBtn = document.getElementById('closeMsgBtn');
+
+            function getBestiName() {
+                const nameEl = document.getElementById('bannerName');
+                return nameEl ? nameEl.textContent : 'Besti';
+            }
+
+            const moodMessages = {
+                sad: {
+                    icon: 'fa-face-sad-tear',
+                    title: '💔 oh no, besti!',
+                    text: (name) =>
+                        `Even on a sad day, ${name}, you are so loved. I'm here for you, always. Happy Birthday, my sunshine. 🌧️🌈`
+                },
+                meh: {
+                    icon: 'fa-face-meh',
+                    title: '😐 feeling meh?',
+                    text: (name) =>
+                        `It's okay to feel neutral, ${name}. But today, the world celebrates YOU. Sending you a cozy hug and a slice of cake! 🍰`
+                },
+                happy: {
+                    icon: 'fa-face-smile',
+                    title: '😊 happy besti!',
+                    text: (name) =>
+                        `Yay, ${name}! Your smile is my favorite. May your birthday be as bright and beautiful as you are. Love you loads! 💛`
+                },
+                love: {
+                    icon: 'fa-face-laugh-squint',
+                    title: '🥰 full of love!',
+                    text: (name) =>
+                        `${name}, you are pure magic. Every day with you is a gift. On your birthday, I wish you all the love in the universe. ✨💖`
+                },
+                obsessed: {
+                    icon: 'fa-face-grin-hearts',
+                    title: '🤩 OBSESSED with you!',
+                    text: (name) =>
+                        `${name}, you are literally the best thing ever. I'm so grateful for you. Happy Birthday, my forever besti! 🎂🎈💕`
+                }
+            };
+
+            function showMessage(moodKey) {
+                const name = getBestiName();
+                const data = moodMessages[moodKey] || moodMessages.happy;
+                msgIcon.className = `fas ${data.icon}`;
+                msgTitle.textContent = data.title;
+                msgText.textContent = typeof data.text === 'function' ? data.text(name) : data.text;
+                popup.classList.add('show');
+                moodIcons.forEach(ic => ic.classList.remove('active-mood'));
+                moodIcons.forEach(ic => {
+                    if (ic.getAttribute('data-mood') === moodKey) {
+                        ic.classList.add('active-mood');
+                    }
+                });
+            }
+
+            moodIcons.forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    const mood = this.getAttribute('data-mood') || 'happy';
+                    showMessage(mood);
+                    this.style.transform = 'scale(1.3)';
+                    setTimeout(() => { this.style.transform = ''; }, 180);
+                });
+            });
+
+            closeBtn.addEventListener('click', function() {
+                popup.classList.remove('show');
+            });
+
+            setTimeout(() => {
+                showMessage('happy');
+            }, 800);
+        })();
+
+        // ===== CAMERA FUNCTIONALITY =====
+        (function() {
+            const snapBtn = document.getElementById('snapBtn');
+            const cameraModal = document.getElementById('cameraModal');
+            const video = document.getElementById('video');
+            const capturedImage = document.getElementById('capturedImage');
+            const captureBtn = document.getElementById('captureBtn');
+            const closeCamBtn = document.getElementById('closeCamBtn');
+            const camStatus = document.getElementById('camStatus');
+
+            let stream = null;
+            let isCameraOpen = false;
+
+            async function openCamera() {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+                        audio: false
+                    });
+                    video.srcObject = stream;
+                    await video.play();
+                    isCameraOpen = true;
+                    cameraModal.classList.add('active');
+                    capturedImage.classList.remove('active');
+                    capturedImage.style.display = 'none';
+                    video.style.display = 'block';
+                    camStatus.textContent = '📸 Tap "Snap!" to take a birthday photo';
+                } catch (err) {
+                    console.error('Camera error:', err);
+                    alert('📷 Could not access camera. Please allow camera permissions and try again.\n\nIf you\'re on iOS, make sure you\'re using Safari or a browser that supports getUserMedia.');
+                }
+            }
+
+            function closeCamera() {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                isCameraOpen = false;
+                cameraModal.classList.remove('active');
+                video.style.display = 'none';
+                capturedImage.style.display = 'none';
+                capturedImage.classList.remove('active');
+                video.srcObject = null;
+            }
+
+            function capturePhoto() {
+                if (!isCameraOpen || !stream) {
+                    camStatus.textContent = '⚠️ Camera not ready. Please try again.';
+                    return;
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth || 640;
+                canvas.height = video.videoHeight || 480;
+                const context = canvas.getContext('2d');
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const imageData = canvas.toDataURL('image/png');
+                capturedImage.src = imageData;
+                capturedImage.style.display = 'block';
+                capturedImage.classList.add('active');
+                video.style.display = 'none';
+                camStatus.textContent = '📸 Photo captured! Tap "Snap!" again to take another.';
+
+                const name = document.getElementById('bannerName').textContent;
+                setTimeout(() => {
+                    if (confirm(`📸 Beautiful shot, ${name}! 🎉\n\nDo you want to keep this memory?`)) {
+                        alert(`💖 Memory saved! Happy Birthday, ${name}! 🎂`);
+                    } else {
+                        capturedImage.style.display = 'none';
+                        capturedImage.classList.remove('active');
+                        video.style.display = 'block';
+                        camStatus.textContent = '📸 Tap "Snap!" to take another photo';
+                    }
+                }, 300);
+            }
+
+            snapBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openCamera();
+            });
+
+            captureBtn.addEventListener('click', function() {
+                capturePhoto();
+            });
+
+            closeCamBtn.addEventListener('click', function() {
+                closeCamera();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && cameraModal.classList.contains('active')) {
+                    closeCamera();
+                }
+            });
+
+            cameraModal.addEventListener('click', function(e) {
+                if (e.target === cameraModal) {
+                    closeCamera();
+                }
+            });
+
+            window.addEventListener('beforeunload', function() {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+            });
+        })();
+
+        // ===== WISH / DREAM FUNCTIONALITY =====
+        (function() {
+            const newNavBtn = document.getElementById('newNavBtn');
+            const wishModal = document.getElementById('wishModal');
+            const closeWishBtn = document.getElementById('closeWishBtn');
+            const cancelWishBtn = document.getElementById('cancelWishBtn');
+            const saveWishBtn = document.getElementById('saveWishBtn');
+            const wishTitle = document.getElementById('wishTitle');
+            const wishDescription = document.getElementById('wishDescription');
+            const wishesList = document.getElementById('wishesList');
+
+            let wishes = [];
+
+            function loadWishes() {
+                try {
+                    const saved = localStorage.getItem('bestiWishes');
+                    if (saved) {
+                        wishes = JSON.parse(saved);
+                    }
+                } catch (e) {
+                    wishes = [];
+                }
+                renderWishes();
+            }
+
+            function saveWishes() {
+                try {
+                    localStorage.setItem('bestiWishes', JSON.stringify(wishes));
+                } catch (e) {
+                    console.error('Failed to save wishes:', e);
+                }
+                renderWishes();
+            }
+
+            function renderWishes() {
+                if (wishes.length === 0) {
+                    wishesList.innerHTML = `<div class="no-wishes">No wishes yet. Write your first one! 🌟</div>`;
+                    return;
+                }
+
+                wishesList.innerHTML = wishes.map((wish, index) => {
+                    const date = new Date(wish.date).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric'
+                    });
+                    return `
+                            <div class="wish-item">
+                                <button class="delete-wish" data-index="${index}"><i class="fas fa-trash-alt"></i></button>
+                                <div class="wish-title">⭐ ${escapeHtml(wish.title)}</div>
+                                <div class="wish-desc">${escapeHtml(wish.description)}</div>
+                                <div class="wish-date">📅 ${date}</div>
+                            </div>
+                        `;
+                }).join('');
+
+                document.querySelectorAll('.delete-wish').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        if (confirm('Delete this wish?')) {
+                            wishes.splice(index, 1);
+                            saveWishes();
+                        }
+                    });
+                });
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function openWishModal() {
+                wishModal.classList.add('active');
+                wishTitle.value = '';
+                wishDescription.value = '';
+                wishTitle.focus();
+            }
+
+            function closeWishModal() {
+                wishModal.classList.remove('active');
+            }
+
+            function saveNewWish() {
+                const title = wishTitle.value.trim();
+                const description = wishDescription.value.trim();
+
+                if (!title) {
+                    wishTitle.style.borderColor = '#e46888';
+                    wishTitle.placeholder = 'Please enter a title! 🌸';
+                    setTimeout(() => {
+                        wishTitle.style.borderColor = '#fbc4d0';
+                        wishTitle.placeholder = 'e.g. Travel the world, Learn guitar...';
+                    }, 800);
+                    return;
+                }
+
+                const wish = {
+                    title: title,
+                    description: description || 'No description',
+                    date: Date.now()
+                };
+
+                wishes.unshift(wish);
+                saveWishes();
+                closeWishModal();
+
+                const name = document.getElementById('bannerName').textContent;
+                alert(`🌟 Wish saved for ${name}! ✨\n\n"${title}"`);
+            }
+
+            newNavBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openWishModal();
+            });
+
+            closeWishBtn.addEventListener('click', closeWishModal);
+            cancelWishBtn.addEventListener('click', closeWishModal);
+
+            saveWishBtn.addEventListener('click', saveNewWish);
+
+            wishTitle.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    wishDescription.focus();
+                }
+            });
+
+            wishDescription.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    e.preventDefault();
+                    saveNewWish();
+                }
+            });
+
+            wishModal.addEventListener('click', function(e) {
+                if (e.target === wishModal) {
+                    closeWishModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && wishModal.classList.contains('active')) {
+                    closeWishModal();
+                }
+            });
+
+            loadWishes();
+        })();
+
+        // ===== GAME FUNCTIONALITY =====
+        (function() {
+            const discoverNavBtn = document.getElementById('discoverNavBtn');
+            const gameModal = document.getElementById('gameModal');
+            const closeGameBtn = document.getElementById('closeGameBtn');
+            const resetGameBtn = document.getElementById('resetGameBtn');
+            const bubbleGrid = document.getElementById('bubbleGrid');
+            const bubbleMessage = document.getElementById('bubbleMessage');
+            const gameScore = document.getElementById('gameScore');
+            const gameTotal = document.getElementById('gameTotal');
+
+            const birthdayMessages = [
+                "🎂 Happy Birthday, bestie!",
+                "💖 You're a star!",
+                "✨ You are magic!",
+                "🌈 You brighten my day!",
+                "🌸 You're amazing!",
+                "🎈 Keep shining!",
+                "💫 You're one in a million!",
+                "🌟 Dream big, besti!",
+                "🎉 You deserve the world!",
+                "💕 So grateful for you!",
+                "🌺 You're beautiful inside out!",
+                "🎊 You make life sweeter!",
+                "💎 You're a gem!",
+                "🌻 You spread happiness!",
+                "🎶 You're my favorite song!",
+                "🎂 You're the best gift!"
+            ];
+
+            let poppedCount = 0;
+            let totalBubbles = 16;
+            let gameActive = true;
+            let bubbleStates = [];
+
+            function getBestiName() {
+                const nameEl = document.getElementById('bannerName');
+                return nameEl ? nameEl.textContent : 'Besti';
+            }
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            function initGame() {
+                poppedCount = 0;
+                gameActive = true;
+                const name = getBestiName();
+
+                const shuffledMessages = shuffleArray([...birthdayMessages]);
+                bubbleStates = shuffledMessages.slice(0, totalBubbles).map((msg, index) => ({
+                    message: msg,
+                    popped: false,
+                    index: index
+                }));
+
+                while (bubbleStates.length < totalBubbles) {
+                    bubbleStates.push({
+                        message: `🎂 Happy Birthday, ${name}!`,
+                        popped: false,
+                        index: bubbleStates.length
+                    });
+                }
+
+                bubbleStates = shuffleArray(bubbleStates);
+
+                renderBubbles();
+                gameScore.textContent = '0';
+                gameTotal.textContent = totalBubbles;
+                bubbleMessage.innerHTML = `<i class="fas fa-heart"></i> Pop the bubbles to reveal birthday wishes for ${name}! 🎈`;
+            }
+
+            function renderBubbles() {
+                bubbleGrid.innerHTML = '';
+                bubbleStates.forEach((state, index) => {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    if (state.popped) {
+                        bubble.classList.add('popped');
+                        const msg = state.message;
+                        const emoji = msg.match(/^.{1,2}/)?.[0] || '🎈';
+                        bubble.innerHTML = `<span class="bubble-emoji">${emoji}</span>`;
+                        bubble.style.background = 'linear-gradient(145deg, #fce4eb, #f8d7e0)';
+                    } else {
+                        const icons = ['💖', '✨', '⭐', '🌈', '🌸', '🎈', '💫', '🌟'];
+                        const icon = icons[index % icons.length];
+                        bubble.innerHTML = `<span style="font-size:2rem;">${icon}</span>`;
+                        bubble.style.background = 'linear-gradient(145deg, #ffd9e4, #fcc9d7)';
+                    }
+                    bubble.dataset.index = index;
+                    bubble.addEventListener('click', function(e) {
+                        if (!gameActive) return;
+                        const idx = parseInt(this.dataset.index);
+                        popBubble(idx);
+                    });
+                    bubbleGrid.appendChild(bubble);
+                });
+            }
+
+            function popBubble(index) {
+                const state = bubbleStates[index];
+                if (state.popped || !gameActive) return;
+
+                state.popped = true;
+                poppedCount++;
+
+                const bubbles = bubbleGrid.querySelectorAll('.bubble');
+                const bubbleEl = bubbles[index];
+                bubbleEl.classList.add('popped');
+                const emoji = state.message.match(/^.{1,2}/)?.[0] || '🎈';
+                bubbleEl.innerHTML = `<span class="bubble-emoji">${emoji}</span>`;
+                bubbleEl.style.background = 'linear-gradient(145deg, #fce4eb, #f8d7e0)';
+
+                const name = getBestiName();
+                const displayMsg = state.message.replace('bestie', name).replace('besti', name);
+                bubbleMessage.innerHTML = `<i class="fas fa-heart" style="color:#d46a8a;"></i> ${displayMsg}`;
+
+                gameScore.textContent = poppedCount;
+
+                if (poppedCount === totalBubbles) {
+                    gameActive = false;
+                    bubbleMessage.innerHTML = `
+                                <div class="game-complete">🎉✨🎂</div>
+                                <div style="margin-top:4px;">You popped all the bubbles! Happy Birthday, ${name}! 🎈💖</div>
+                            `;
+                    createConfettiBurst();
+                    setTimeout(createConfettiBurst, 300);
+                }
+            }
+
+            function openGameModal() {
+                gameModal.classList.add('active');
+                initGame();
+            }
+
+            function closeGameModal() {
+                gameModal.classList.remove('active');
+            }
+
+            discoverNavBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openGameModal();
+            });
+
+            closeGameBtn.addEventListener('click', closeGameModal);
+            resetGameBtn.addEventListener('click', function() {
+                initGame();
+            });
+
+            gameModal.addEventListener('click', function(e) {
+                if (e.target === gameModal) {
+                    closeGameModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && gameModal.classList.contains('active')) {
+                    closeGameModal();
+                }
+            });
+        })();
+
+        // ===== CAKE CUTTING FUNCTIONALITY =====
+        (function() {
+            const loveBtn = document.getElementById('loveBtn');
+            const cakeModal = document.getElementById('cakeModal');
+            const closeCakeBtn = document.getElementById('closeCakeBtn');
+            const cutCakeBtn = document.getElementById('cutCakeBtn');
+            const resetCakeBtn = document.getElementById('resetCakeBtn');
+            const cakeEmoji = document.getElementById('cakeEmoji');
+            const cakeStatus = document.getElementById('cakeStatus');
+            const cakeMessage = document.getElementById('cakeMessage');
+            const cakeDisplay = document.getElementById('cakeDisplay');
+            const cakeSparkle = document.getElementById('cakeSparkle');
+
+            let isCut = false;
+            let cutCount = 0;
+            const maxCuts = 3;
+
+            function getBestiName() {
+                const nameEl = document.getElementById('bannerName');
+                return nameEl ? nameEl.textContent : 'Besti';
+            }
+
+            function openCakeModal() {
+                cakeModal.classList.add('active');
+                resetCake();
+                // Show confetti when opening
+                createConfettiBurst();
+            }
+
+            function closeCakeModal() {
+                cakeModal.classList.remove('active');
+            }
+
+            function cutCake() {
+                if (isCut) {
+                    cakeStatus.innerHTML = `<i class="fas fa-check-circle" style="color:#4CAF50;"></i> Already cut! 🎂`;
+                    return;
+                }
+
+                cutCount++;
+                isCut = true;
+                const name = getBestiName();
+
+                // Animation
+                cakeEmoji.classList.add('cut');
+                cakeEmoji.textContent = '🍰'; // Cut cake emoji
+
+                // Show sparkle
+                cakeSparkle.classList.add('show');
+                setTimeout(() => {
+                    cakeSparkle.classList.remove('show');
+                }, 800);
+
+                // Update status with personalized message
+                const messages = [
+                    `🎉 ${name} made the first cut! Happy Birthday! 💖`,
+                    `✨ ${name} is a star! The cake is ready to share! 🌟`,
+                    `🎂 The cake is all cut! Let's celebrate ${name}! 🎈`
+                ];
+
+                cakeStatus.innerHTML = `<i class="fas fa-heart" style="color:#d46a8a;"></i> ${messages[Math.min(cutCount - 1, messages.length - 1)]}`;
+
+                // Show celebration message
+                cakeMessage.textContent = `💖 ${name} cut the birthday cake! Make a wish! ✨`;
+
+                // Disable cut button
+                cutCakeBtn.disabled = true;
+                cutCakeBtn.style.opacity = '0.6';
+
+                // Big confetti burst
+                createConfettiBurst();
+                setTimeout(createConfettiBurst, 300);
+                setTimeout(createConfettiBurst, 600);
+
+                // Show additional love
+                setTimeout(() => {
+                    cakeStatus.innerHTML =
+                        `<i class="fas fa-heart" style="color:#d46a8a;"></i> 🎂 The cake is cut! Happy Birthday, ${name}! 🎉💖`;
+                }, 2000);
+            }
+
+            function resetCake() {
+                isCut = false;
+                cutCount = 0;
+                const name = getBestiName();
+
+                cakeEmoji.classList.remove('cut');
+                cakeEmoji.textContent = '🎂';
+
+                cakeStatus.innerHTML = `<i class="fas fa-heart"></i> Tap the cake or press "Cut Cake" to cut! 🎉`;
+
+                cakeMessage.textContent = `✨ Click the cake or press "Cut Cake" to celebrate ${name}'s birthday! 🎂`;
+
+                cutCakeBtn.disabled = false;
+                cutCakeBtn.style.opacity = '1';
+
+                cakeSparkle.classList.remove('show');
+            }
+
+            // Event listeners
+            loveBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                openCakeModal();
+            });
+
+            closeCakeBtn.addEventListener('click', closeCakeModal);
+
+            cutCakeBtn.addEventListener('click', function() {
+                cutCake();
+            });
+
+            resetCakeBtn.addEventListener('click', function() {
+                resetCake();
+            });
+
+            // Click on cake to cut
+            cakeDisplay.addEventListener('click', function() {
+                if (!isCut) {
+                    cutCake();
+                } else {
+                    // If already cut, show a fun message
+                    const name = getBestiName();
+                    cakeStatus.innerHTML = `<i class="fas fa-smile-wink"></i> Already cut, ${name}! Time to eat! 🍰`;
+                    setTimeout(() => {
+                        cakeStatus.innerHTML =
+                            `<i class="fas fa-heart" style="color:#d46a8a;"></i> 🎂 The cake is cut! Happy Birthday, ${name}! 🎉💖`;
+                    }, 1500);
+                }
+            });
+
+            // Close on outside click
+            cakeModal.addEventListener('click', function(e) {
+                if (e.target === cakeModal) {
+                    closeCakeModal();
+                }
+            });
+
+            // Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && cakeModal.classList.contains('active')) {
+                    closeCakeModal();
+                }
+            });
+
+            // Expose for use
+            window.cakeFunctions = {
+                openCakeModal,
+                closeCakeModal,
+                cutCake,
+                resetCake
+            };
+        })();
+
+        // Override the old showLoveMessage function
+        // The love button now opens the cake modal
+    </script>
+
+</body>
+</html>
